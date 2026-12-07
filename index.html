@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB Online & Panel Admin - SDN 180/II Mulya Bhakti</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#1E3A8A',
+                        accent: '#DC2626'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .print-only { display: block !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== NOTIFIKASI TOAST (PENGGANTI ALERT) ==================== -->
+    <div id="toast" class="hidden fixed top-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl text-sm font-medium flex items-center space-x-3 transition-all">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Pesan notifikasi</span>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- BAGIAN 1: ANTARMUKA PUBLIK (PPDB ONLINE)                                  -->
+    <!-- ========================================================================= -->
+    <div id="public-app" class="flex-1 flex flex-col">
+        <!-- Navbar Publik (Sesuai Wireframe: PPDB Online | Beranda | Informasi | Daftar) -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-40 no-print">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showPublicPage('beranda')">
+                    <div class="w-9 h-9 rounded-lg bg-accent text-white flex items-center justify-center font-bold shadow-sm">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-slate-900 text-sm sm:text-base block leading-none">PPDB Online</span>
+                        <span class="text-[11px] text-slate-500 font-medium">SDN 180/II Mulya Bhakti</span>
+                    </div>
+                </div>
+
+                <nav class="flex items-center space-x-1 sm:space-x-2">
+                    <button onclick="showPublicPage('beranda')" id="nav-beranda" class="pub-nav px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-primary bg-blue-50">Beranda</button>
+                    <button onclick="showPublicPage('informasi')" id="nav-informasi" class="pub-nav px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">Informasi</button>
+                    <button onclick="showPublicPage('daftar')" id="nav-daftar" class="pub-nav px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">Daftar</button>
+                    <button onclick="openLoginAdmin()" class="ml-2 px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-800 hover:text-white transition" title="Login Panitia / Admin">
+                        <i class="fa-solid fa-lock mr-1"></i> Admin
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+            <!-- HALAMAN PUBLIK 1: BERANDA -->
+            <section id="pub-page-beranda" class="pub-section space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="space-y-4 max-w-xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-accent text-xs font-bold">Tahun Ajaran 2027/2028</span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+                            Penerimaan Peserta Didik Baru (PPDB) <br><span class="text-accent">SD Negeri 180/II Mulya Bhakti</span>
+                        </h1>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Selamat datang di portal resmi pendaftaran peserta didik baru SD Negeri 180/II Mulya Bhakti, Kec. Pelepat, Kab. Bungo. Silakan lakukan pendaftaran secara online atau pantau informasi terbaru.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2 justify-center sm:justify-start">
+                            <button onclick="showPublicPage('daftar')" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-red-700 text-white font-bold text-sm shadow-sm transition">
+                                <i class="fa-solid fa-pen-to-square mr-1.5"></i> Daftar Sekarang
+                            </button>
+                            <button onclick="showPublicPage('informasi')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                                Informasi PPDB
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center space-y-2 shrink-0">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-100 text-primary flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <p class="font-bold text-slate-900 text-sm">Cek Status Pendaftaran</p>
+                        <input type="text" id="cek-noreg-input" placeholder="No. Pendaftaran..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-primary">
+                        <button onclick="cekStatusPublik()" class="w-full py-2 rounded-lg bg-primary text-white text-xs font-bold hover:bg-blue-900 transition">Cek Status</button>
+                        <div id="cek-noreg-result" class="hidden text-xs pt-2 border-t border-slate-200 text-left"></div>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Informasi di Beranda -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold text-slate-900 text-base">Pengumuman & Informasi Terbaru</h2>
+                        <button onclick="showPublicPage('informasi')" class="text-xs font-bold text-primary hover:underline">Lihat Semua &rarr;</button>
+                    </div>
+                    <div id="beranda-info-list" class="divide-y divide-slate-100"></div>
+                </div>
+            </section>
+
+            <!-- HALAMAN PUBLIK 2: INFORMASI PPDB (Sesuai Wireframe Page 5) -->
+            <section id="pub-page-informasi" class="pub-section hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Informasi PPDB</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">Jadwal, persyaratan dokumen, dan pengumuman resmi SDN 180/II Mulya Bhakti.</p>
+                        </div>
+                        <button onclick="showPublicPage('daftar')" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-red-700 text-white font-bold text-sm shadow-sm self-start">
+                            Daftar sekarang
+                        </button>
+                    </div>
+
+                    <div id="full-info-list" class="mt-6 space-y-4">
+                        <!-- Diisi dinamis dari data Informasi PPDB -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- HALAMAN PUBLIK 3: FORMULIR PENDAFTARAN (Sesuai Wireframe Page 2) -->
+            <section id="pub-page-daftar" class="pub-section hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm max-w-2xl mx-auto">
+                    <div class="border-b border-slate-200 pb-4 mb-6">
+                        <h2 class="text-xl font-extrabold text-slate-900">Formulir Pendaftaran Peserta Didik Baru</h2>
+                        <p class="text-xs text-slate-500 mt-1">Lengkapi data calon peserta didik dan data orang tua/wali di bawah ini.</p>
+                    </div>
+
+                    <form id="form-pendaftaran-publik" class="space-y-6">
+                        <!-- Data Calon Peserta Didik -->
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-primary uppercase tracking-wider border-b border-slate-100 pb-2">Data calon peserta didik</h3>
+                            
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama <span class="text-red-600">*</span></label>
+                                <input type="text" id="pub-nama" required placeholder="nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-primary focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Jenis kelamin <span class="text-red-600">*</span></label>
+                                <select id="pub-jk" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-primary focus:outline-none">
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tempat lahir <span class="text-red-600">*</span></label>
+                                    <input type="text" id="pub-tempat" required placeholder="Tempat lahir" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-primary focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal lahir <span class="text-red-600">*</span></label>
+                                    <input type="date" id="pub-tanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-primary focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Orang Tua/Wali -->
+                        <div class="space-y-4 pt-2">
+                            <h3 class="text-sm font-bold text-primary uppercase tracking-wider border-b border-slate-100 pb-2">Data orang tua/wali</h3>
+                            
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama orang tua/wali <span class="text-red-600">*</span></label>
+                                <input type="text" id="pub-ortu" required placeholder="Nama orang tua/wali" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-primary focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">No. HP <span class="text-red-600">*</span></label>
+                                <input type="tel" id="pub-hp" required placeholder="08xxxxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-primary focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Alamat <span class="text-red-600">*</span></label>
+                                <textarea id="pub-alamat" rows="2" required placeholder="Alamat lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-primary focus:outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Batal & Kirim Pendaftaran -->
+                        <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-200">
+                            <button type="button" onclick="showPublicPage('beranda')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100 transition">
+                                Batal
+                            </button>
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-primary hover:bg-blue-900 text-white font-bold text-sm shadow-sm transition">
+                                Kirim pendaftaran
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- HALAMAN PUBLIK 4: KONFIRMASI BERHASIL DIKIRIM (Sesuai Wireframe Page 6) -->
+            <section id="pub-page-sukses" class="pub-section hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm max-w-lg mx-auto text-center space-y-6">
+                    <div class="w-16 h-16 rounded-full border-4 border-emerald-500 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pendaftaran berhasil dikirim</h2>
+                        <p class="text-xs text-slate-500 mt-1">Simpan atau cetak bukti pendaftaran berikut untuk verifikasi di sekolah.</p>
+                    </div>
+
+                    <div class="border-2 border-slate-800 rounded-2xl p-6 bg-slate-50 space-y-2">
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">No. pendaftaran</p>
+                        <p id="sukses-noreg" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-wide">PPDB-2027-001</p>
+                        <p class="text-sm font-bold text-amber-600 pt-1">Status: Menunggu verifikasi</p>
+                        <div id="sukses-detail-print" class="text-xs text-slate-600 pt-3 border-t border-slate-200 text-left space-y-1"></div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center no-print">
+                        <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition">
+                            <i class="fa-solid fa-print mr-1.5"></i> Cetak bukti
+                        </button>
+                        <button onclick="showPublicPage('beranda')" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+                            Kembali ke beranda
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+            PPDB Online SD Negeri 180/II Mulya Bhakti &bull; Kec. Pelepat, Kab. Bungo
+        </footer>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- BAGIAN 2: HALAMAN LOGIN ADMIN (Sesuai Wireframe Page 1)                   -->
+    <!-- ========================================================================= -->
+    <div id="admin-login-screen" class="hidden fixed inset-0 z-50 bg-slate-100 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-300 shadow-lg max-w-sm w-full p-8 space-y-6">
+            <div class="text-center space-y-3">
+                <div class="w-20 h-20 border-2 border-dashed border-slate-400 rounded-xl flex flex-col items-center justify-center mx-auto text-slate-500 bg-slate-50">
+                    <i class="fa-solid fa-school text-2xl text-accent mb-1"></i>
+                    <span class="text-[10px] font-bold">SDN 180/II</span>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-900">Login Admin</h2>
+                <p class="text-xs text-slate-500">Default: username <strong>admin</strong> & password <strong>admin123</strong></p>
+            </div>
+
+            <form id="form-login-admin" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+                    <input type="text" id="login-user" required placeholder="username" value="admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-400 text-sm focus:border-primary focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="login-pass" required placeholder="password" value="admin123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-400 text-sm focus:border-primary focus:outline-none">
+                </div>
+                <div class="pt-2 flex flex-col gap-2">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm transition">
+                        Masuk
+                    </button>
+                    <button type="button" onclick="closeLoginAdmin()" class="w-full py-2 text-xs font-semibold text-slate-500 hover:text-slate-800">
+                        &larr; Kembali ke Halaman Publik
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- BAGIAN 3: PANEL ADMIN PPDB (Sesuai Wireframe Page 3, 4, 7, 8, 9, 10)      -->
+    <!-- ========================================================================= -->
+    <div id="admin-app" class="hidden flex-1 flex flex-col">
+        <!-- Header Panel Admin -->
+        <header class="bg-slate-900 text-white h-16 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 no-print">
+            <div class="flex items-center space-x-3">
+                <button id="toggle-sidebar-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <span class="font-extrabold text-base sm:text-lg tracking-tight">PPDB - Panel Admin</span>
+                <span class="hidden sm:inline-block text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md">SDN 180/II Mulya Bhakti</span>
+            </div>
+            <button onclick="logoutAdmin()" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+            </button>
+        </header>
+
+        <div class="flex-1 flex relative">
+            <!-- Sidebar Menu Admin (Sesuai Wireframe: Dashboard, Data Pendaftar, Dokumen, Informasi PPDB, Laporan) -->
+            <aside id="admin-sidebar" class="hidden md:block w-60 bg-white border-r border-slate-200 shrink-0 p-4 space-y-1.5 no-print">
+                <button onclick="showAdminPage('dashboard')" id="adm-nav-dashboard" class="adm-nav w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 text-white">
+                    <i class="fa-solid fa-gauge w-4"></i><span>Dashboard</span>
+                </button>
+                <button onclick="showAdminPage('pendaftar')" id="adm-nav-pendaftar" class="adm-nav w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-users w-4"></i><span>Data Pendaftar</span>
+                </button>
+                <button onclick="showAdminPage('dokumen')" id="adm-nav-dokumen" class="adm-nav w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-folder-open w-4"></i><span>Dokumen</span>
+                </button>
+                <button onclick="showAdminPage('informasi')" id="adm-nav-informasi" class="adm-nav w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-bullhorn w-4"></i><span>Informasi PPDB</span>
+                </button>
+                <button onclick="showAdminPage('laporan')" id="adm-nav-laporan" class="adm-nav w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-file-export w-4"></i><span>Laporan</span>
+                </button>
+            </aside>
+
+            <!-- Konten Utama Admin -->
+            <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto">
+
+                <!-- 1. ADMIN DASHBOARD (Wireframe Page 7) -->
+                <section id="adm-page-dashboard" class="adm-section space-y-6">
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dashboard</h1>
+
+                    <!-- 4 Kartu Statistik -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Total pendaftar</p>
+                            <p id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-2">0</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-bold text-amber-600 uppercase">Menunggu</p>
+                            <p id="stat-menunggu" class="text-3xl font-extrabold text-amber-600 mt-2">0</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-bold text-emerald-600 uppercase">Terverifikasi</p>
+                            <p id="stat-terverifikasi" class="text-3xl font-extrabold text-emerald-600 mt-2">0</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-bold text-red-600 uppercase">Ditolak</p>
+                            <p id="stat-ditolak" class="text-3xl font-extrabold text-red-600 mt-2">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Pendaftar Terbaru -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-200 flex justify-between items-center">
+                            <h2 class="font-bold text-slate-900 text-base">Pendaftar terbaru</h2>
+                            <button onclick="showAdminPage('pendaftar')" class="text-xs font-bold text-primary hover:underline">Kelola Semua &rarr;</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+                                        <th class="py-3 px-4">No</th>
+                                        <th class="py-3 px-4">No. Pendaftaran</th>
+                                        <th class="py-3 px-4">Nama</th>
+                                        <th class="py-3 px-4">JK</th>
+                                        <th class="py-3 px-4">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dash-table-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. ADMIN DATA PENDAFTAR (Wireframe Page 8) -->
+                <section id="adm-page-pendaftar" class="adm-section hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Data Pendaftar</h1>
+                        <button onclick="openFormPendaftar()" class="px-4 py-2.5 rounded-xl bg-primary hover:bg-blue-900 text-white text-sm font-bold shadow-sm self-start">
+                            + Tambah
+                        </button>
+                    </div>
+
+                    <!-- Pencarian -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="adm-search-input" placeholder="Cari nama / no. pendaftaran" class="flex-1 px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-primary">
+                        <button onclick="renderAdminPendaftar()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold">
+                            Cari
+                        </button>
+                    </div>
+
+                    <!-- Tabel Data Pendaftar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+                                        <th class="py-3 px-4">No</th>
+                                        <th class="py-3 px-4">No. Pendaftaran</th>
+                                        <th class="py-3 px-4">Nama</th>
+                                        <th class="py-3 px-4">JK</th>
+                                        <th class="py-3 px-4">Status</th>
+                                        <th class="py-3 px-4">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-pendaftar-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                        <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+                            <span id="pendaftar-count-info">Menampilkan semua data</span>
+                            <div class="flex space-x-1 font-bold">
+                                <span class="px-2.5 py-1 rounded bg-white border border-slate-300">&lt;</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-800 text-white">1</span>
+                                <span class="px-2.5 py-1 rounded bg-white border border-slate-300">&gt;</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2B. FORM TAMBAH / EDIT DATA PENDAFTAR (Wireframe Page 3) -->
+                <section id="adm-page-form-pendaftar" class="adm-section hidden max-w-2xl">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                        <h2 id="form-pendaftar-title" class="text-xl font-extrabold text-slate-900 border-b border-slate-200 pb-4 mb-6">Form Data Pendaftar</h2>
+                        <form id="adm-form-siswa" class="space-y-4">
+                            <input type="hidden" id="edit-id">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">No. pendaftaran</label>
+                                    <input type="text" id="adm-f-noreg" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-sm font-bold text-slate-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Status pendaftaran</label>
+                                    <select id="adm-f-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="Menunggu">Menunggu</option>
+                                        <option value="Terverifikasi">Terverifikasi</option>
+                                        <option value="Ditolak">Ditolak</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama <span class="text-red-600">*</span></label>
+                                <input type="text" id="adm-f-nama" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Jenis kelamin</label>
+                                    <select id="adm-f-jk" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="Laki-laki">Laki-laki</option>
+                                        <option value="Perempuan">Perempuan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tempat lahir <span class="text-red-600">*</span></label>
+                                    <input type="text" id="adm-f-tempat" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal lahir <span class="text-red-600">*</span></label>
+                                    <input type="date" id="adm-f-tanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama orang tua/wali <span class="text-red-600">*</span></label>
+                                    <input type="text" id="adm-f-ortu" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">No. HP <span class="text-red-600">*</span></label>
+                                    <input type="tel" id="adm-f-hp" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Alamat <span class="text-red-600">*</span></label>
+                                <textarea id="adm-f-alamat" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+
+                            <div class="flex justify-end space-x-3 pt-4 border-t border-slate-200">
+                                <button type="button" onclick="showAdminPage('pendaftar')" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100">Batal</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-primary hover:bg-blue-900 text-white font-bold text-sm">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 2C. DETAIL PENDAFTAR & VERIFIKASI (Wireframe Page 9) -->
+                <section id="adm-page-detail" class="adm-section hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Detail Pendaftar</h1>
+                        <span id="det-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Status: Menunggu</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Card Calon Peserta Didik -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <h3 class="font-bold text-slate-900 border-b border-slate-100 pb-2">Calon peserta didik</h3>
+                            <div class="text-sm space-y-2">
+                                <p><span class="text-slate-500 inline-block w-32">No. pendaftaran:</span> <strong id="det-noreg">-</strong></p>
+                                <p><span class="text-slate-500 inline-block w-32">Nama:</span> <strong id="det-nama">-</strong></p>
+                                <p><span class="text-slate-500 inline-block w-32">JK:</span> <span id="det-jk">-</span></p>
+                                <p><span class="text-slate-500 inline-block w-32">TTL:</span> <span id="det-ttl">-</span></p>
+                                <p><span class="text-slate-500 inline-block w-32">Alamat:</span> <span id="det-alamat">-</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Card Orang Tua/Wali -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <h3 class="font-bold text-slate-900 border-b border-slate-100 pb-2">Orang tua/wali</h3>
+                            <div class="text-sm space-y-2">
+                                <p><span class="text-slate-500 inline-block w-32">Nama:</span> <strong id="det-ortu">-</strong></p>
+                                <p><span class="text-slate-500 inline-block w-32">No. HP:</span> <span id="det-hp">-</span></p>
+                                <p><span class="text-slate-500 inline-block w-32">Alamat:</span> <span id="det-ortu-alamat">-</span></p>
+                                <p><span class="text-slate-500 inline-block w-32">Status:</span> <strong id="det-status-text">-</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Dokumen Persyaratan pada Detail -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-200">
+                            <h3 class="font-bold text-slate-900 text-base">Dokumen persyaratan</h3>
+                        </div>
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+                                    <th class="py-3 px-4">Dokumen</th>
+                                    <th class="py-3 px-4">File</th>
+                                    <th class="py-3 px-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="det-dokumen-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Tombol Kembali, Tolak, Verifikasi -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button onclick="showAdminPage('pendaftar')" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm hover:bg-slate-100">
+                            Kembali
+                        </button>
+                        <div class="flex space-x-3">
+                            <button onclick="ubahStatusDetail('Ditolak')" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm">
+                                Tolak
+                            </button>
+                            <button onclick="ubahStatusDetail('Terverifikasi')" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+                                Verifikasi
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. ADMIN DOKUMEN / PERSYARATAN (Wireframe Page 4) -->
+                <section id="adm-page-dokumen" class="adm-section hidden space-y-6">
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Form Dokumen/Persyaratan</h1>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Form Input Dokumen -->
+                        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                            <form id="form-dokumen-admin" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Pendaftar</label>
+                                    <select id="dok-pilih-pendaftar" onchange="renderTabelDokumen()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama dokumen</label>
+                                    <input type="text" id="dok-nama" required placeholder="mis. Akta kelahiran" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">File dokumen</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="file" id="dok-file-input" class="hidden" onchange="updateNamaFileDokumen()">
+                                        <input type="text" id="dok-file-nama" placeholder="nama_file.pdf" readonly class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">
+                                        <button type="button" onclick="document.getElementById('dok-file-input').click()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold shrink-0">
+                                            Pilih file
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Status dokumen</label>
+                                    <select id="dok-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                                        <option value="Belum diverifikasi">Belum diverifikasi</option>
+                                        <option value="Valid">Valid</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
+                                    <button type="reset" onclick="document.getElementById('dok-file-nama').value=''" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600">Batal</button>
+                                    <button type="submit" class="px-5 py-2 rounded-xl bg-primary text-white text-xs font-bold">Simpan</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Daftar Dokumen Pendaftar Terpilih -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 border-b border-slate-200">
+                                <h3 class="font-bold text-slate-900 text-base">Daftar Dokumen Pendaftar</h3>
+                            </div>
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+                                        <th class="py-3 px-4">Dokumen</th>
+                                        <th class="py-3 px-4">File</th>
+                                        <th class="py-3 px-4">Status</th>
+                                        <th class="py-3 px-4">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-dokumen-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. ADMIN KELOLA INFORMASI PPDB -->
+                <section id="adm-page-informasi" class="adm-section hidden space-y-6">
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kelola Informasi PPDB</h1>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                            <h3 class="font-bold text-slate-900 mb-4">Tambah Informasi Baru</h3>
+                            <form id="form-info-admin" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Judul Informasi</label>
+                                    <input type="text" id="info-judul" required placeholder="Contoh: Jadwal Verifikasi Berkas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+                                    <input type="date" id="info-tanggal" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Isi Pengumuman</label>
+                                    <textarea id="info-isi" rows="3" required placeholder="Keterangan lengkap..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-primary text-white text-sm font-bold">Publikasikan</button>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <h3 class="font-bold text-slate-900 mb-2">Daftar Informasi Aktif</h3>
+                            <div id="adm-info-list" class="divide-y divide-slate-100"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. ADMIN LAPORAN DATA PENDAFTAR (Wireframe Page 10) -->
+                <section id="adm-page-laporan" class="adm-section hidden space-y-6">
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Laporan Data Pendaftar</h1>
+
+                    <!-- Filter Periode & Status -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-end gap-4 no-print">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Periode</label>
+                            <select id="lap-periode" class="px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="2027/2028">TA 2027/2028</option>
+                                <option value="Semua">Semua Periode</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+                            <select id="lap-status" class="px-4 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                                <option value="Semua">Semua</option>
+                                <option value="Menunggu">Menunggu</option>
+                                <option value="Terverifikasi">Terverifikasi</option>
+                                <option value="Ditolak">Ditolak</option>
+                            </select>
+                        </div>
+                        <button onclick="renderLaporan()" class="px-5 py-2 rounded-xl bg-primary hover:bg-blue-900 text-white text-sm font-bold">
+                            Tampilkan
+                        </button>
+                        <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold">
+                            <i class="fa-solid fa-print mr-1.5"></i> Cetak
+                        </button>
+                    </div>
+
+                    <!-- Tabel Laporan -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 text-center hidden print-only">
+                            <h2 class="font-extrabold text-lg">LAPORAN PENERIMAAN PESERTA DIDIK BARU (PPDB)</h2>
+                            <p class="text-sm">SD NEGERI 180/II MULYA BHAKTI - TAHUN AJARAN 2027/2028</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-600">
+                                        <th class="py-3 px-4">No</th>
+                                        <th class="py-3 px-4">No. Pendaftaran</th>
+                                        <th class="py-3 px-4">Nama</th>
+                                        <th class="py-3 px-4">JK</th>
+                                        <th class="py-3 px-4">Status</th>
+                                        <th class="py-3 px-4">Tgl daftar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lap-table-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT: STATE MANAGEMENT & LOGIKA INTERAKTIF                          -->
+    <!-- ========================================================================= -->
+    <script>
+        // Data In-Memory (Sesuai aturan default in-memory state + data awal siap uji coba)
+        let pendaftarList = [
+            {
+                id: 1,
+                noDaftar: 'PPDB-2027-001',
+                nama: 'Ahmad Fauzan',
+                jk: 'Laki-laki',
+                tempatLahir: 'Muara Bungo',
+                tanggalLahir: '2020-05-12',
+                ortu: 'Budi Santoso',
+                hp: '081274001122',
+                alamat: 'Dusun Mulya Bhakti, RT 02',
+                status: 'Terverifikasi',
+                tglDaftar: '2027-06-02',
+                periode: '2027/2028',
+                dokumen: [
+                    { nama: 'Akta kelahiran', file: 'akta_fauzan.pdf', status: 'Valid' },
+                    { nama: 'Kartu keluarga', file: 'kk_budi.pdf', status: 'Valid' }
+                ]
+            },
+            {
+                id: 2,
+                noDaftar: 'PPDB-2027-002',
+                nama: 'Siti Aisyah Putri',
+                jk: 'Perempuan',
+                tempatLahir: 'Pelepat',
+                tanggalLahir: '2020-08-20',
+                ortu: 'Hendra Wijaya',
+                hp: '085266778899',
+                alamat: 'Dusun Mulya Bhakti, RT 05',
+                status: 'Menunggu',
+                tglDaftar: '2027-06-05',
+                periode: '2027/2028',
+                dokumen: [
+                    { nama: 'Akta kelahiran', file: 'akta_aisyah.pdf', status: 'Valid' },
+                    { nama: 'Kartu keluarga', file: 'kk_hendra.pdf', status: 'Belum diverifikasi' }
+                ]
+            },
+            {
+                id: 3,
+                noDaftar: 'PPDB-2027-003',
+                nama: 'Rizky Ramadhan',
+                jk: 'Laki-laki',
+                tempatLahir: 'Jambi',
+                tanggalLahir: '2021-11-10',
+                ortu: 'Slamet Riyadi',
+                hp: '082199887766',
+                alamat: 'Desa Baru Pelepat',
+                status: 'Ditolak',
+                tglDaftar: '2027-06-06',
+                periode: '2027/2028',
+                dokumen: [
+                    { nama: 'Akta kelahiran', file: 'akta_rizky.pdf', status: 'Belum diverifikasi' }
+                ]
+            }
+        ];
+
+        let informasiList = [
+            {
+                id: 1,
+                judul: 'Pembukaan Pendaftaran PPDB Online TA 2027/2028',
+                tanggal: '2027-06-01',
+                isi: 'Pendaftaran peserta didik baru SD Negeri 180/II Mulya Bhakti dibuka secara online mulai tanggal 1 s.d. 20 Juni 2027. Gratis biaya pendaftaran.'
+            },
+            {
+                id: 2,
+                judul: 'Persyaratan Dokumen Verifikasi Berkas Fisik',
+                tanggal: '2027-06-01',
+                isi: 'Calon siswa berusia minimal 6 tahun pada 1 Juli 2027. Menyiapkan Akta Kelahiran, Kartu Keluarga (KK), KTP Orang Tua, dan Ijazah TK/PAUD (jika ada).'
+            },
+            {
+                id: 3,
+                judul: 'Jadwal Pengumuman & Daftar Ulang Siswa Baru',
+                tanggal: '2027-06-28',
+                isi: 'Pengumuman hasil seleksi pada 28 Juni 2027 dan daftar ulang dilaksanakan pada 1 - 3 Juli 2027 di sekretariat sekolah.'
+            }
+        ];
+
+        let currentDetailId = null;
+
+        // Fungsi Notifikasi Toast (Pengganti alert)
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = isError ? 'fa-solid fa-circle-exclamation text-red-400' : 'fa-solid fa-circle-check text-emerald-400';
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // ==================== NAVIGASI PUBLIK ====================
+        function showPublicPage(page) {
+            document.querySelectorAll('.pub-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`pub-page-${page}`).classList.remove('hidden');
+
+            document.querySelectorAll('.pub-nav').forEach(btn => {
+                btn.classList.remove('text-primary', 'bg-blue-50');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`nav-${page}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-primary', 'bg-blue-50');
+                activeBtn.classList.remove('text-slate-600');
+            }
+            if (page === 'beranda' || page === 'informasi') renderPublicInfo();
+        }
+
+        function renderPublicInfo() {
+            const berandaList = document.getElementById('beranda-info-list');
+            const fullList = document.getElementById('full-info-list');
+
+            berandaList.innerHTML = informasiList.map(info => `
+                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <span class="text-sm font-semibold text-slate-800">${info.judul}</span>
+                    <span class="text-xs text-slate-500 font-medium shrink-0">${info.tanggal}</span>
+                </div>
+            `).join('');
+
+            fullList.innerHTML = informasiList.map(info => `
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-900 text-base">${info.judul}</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-primary text-xs font-bold">${info.tanggal}</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">${info.isi}</p>
+                </div>
+            `).join('');
+        }
+
+        // Submit Form Pendaftaran Publik (Page 2 -> Page 6)
+        document.getElementById('form-pendaftaran-publik').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nextNum = String(pendaftarList.length + 1).padStart(3, '0');
+            const noDaftar = `PPDB-2027-${nextNum}`;
+            const today = new Date().toISOString().split('T')[0];
+
+            const baru = {
+                id: Date.now(),
+                noDaftar: noDaftar,
+                nama: document.getElementById('pub-nama').value.trim(),
+                jk: document.getElementById('pub-jk').value,
+                tempatLahir: document.getElementById('pub-tempat').value.trim(),
+                tanggalLahir: document.getElementById('pub-tanggal').value,
+                ortu: document.getElementById('pub-ortu').value.trim(),
+                hp: document.getElementById('pub-hp').value.trim(),
+                alamat: document.getElementById('pub-alamat').value.trim(),
+                status: 'Menunggu',
+                tglDaftar: today,
+                periode: '2027/2028',
+                dokumen: [
+                    { nama: 'Akta kelahiran', file: '-', status: 'Belum diverifikasi' },
+                    { nama: 'Kartu keluarga', file: '-', status: 'Belum diverifikasi' }
+                ]
+            };
+
+            pendaftarList.unshift(baru);
+            this.reset();
+
+            // Tampilkan halaman konfirmasi (Page 6)
+            document.getElementById('sukses-noreg').textContent = baru.noDaftar;
+            document.getElementById('sukses-detail-print').innerHTML = `
+                <p><strong>Nama Calon Siswa:</strong> ${baru.nama} (${baru.jk})</p>
+                <p><strong>TTL:</strong> ${baru.tempatLahir}, ${baru.tanggalLahir}</p>
+                <p><strong>Orang Tua/Wali:</strong> ${baru.ortu} (${baru.hp})</p>
+                <p><strong>Alamat:</strong> ${baru.alamat}</p>
+            `;
+            showPublicPage('sukses');
+            showToast('Pendaftaran berhasil dikirim!');
+        });
+
+        function cekStatusPublik() {
+            const q = document.getElementById('cek-noreg-input').value.trim().toUpperCase();
+            const resBox = document.getElementById('cek-noreg-result');
+            if (!q) {
+                showToast('Masukkan nomor pendaftaran terlebih dahulu', true);
+                return;
+            }
+            const found = pendaftarList.find(p => p.noDaftar.toUpperCase() === q);
+            resBox.classList.remove('hidden');
+            if (found) {
+                resBox.innerHTML = `
+                    <p class="font-bold text-slate-900">${found.nama}</p>
+                    <p class="text-slate-500">Status: <strong class="text-primary">${found.status}</strong></p>
+                `;
+            } else {
+                resBox.innerHTML = `<p class="text-red-600 font-semibold">Nomor pendaftaran tidak ditemukan.</p>`;
+            }
+        }
+
+        // ==================== LOGIN & LOGOUT ADMIN ====================
+        function openLoginAdmin() {
+            document.getElementById('admin-login-screen').classList.remove('hidden');
+        }
+
+        function closeLoginAdmin() {
+            document.getElementById('admin-login-screen').classList.add('hidden');
+        }
+
+        document.getElementById('form-login-admin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value.trim();
+            if (u === 'admin' && p === 'admin123') {
+                document.getElementById('admin-login-screen').classList.add('hidden');
+                document.getElementById('public-app').classList.add('hidden');
+                document.getElementById('admin-app').classList.remove('hidden');
+                showAdminPage('dashboard');
+                showToast('Selamat datang di Panel Admin PPDB');
+            } else {
+                showToast('Username atau Password salah!', true);
+            }
+        });
+
+        function logoutAdmin() {
+            document.getElementById('admin-app').classList.add('hidden');
+            document.getElementById('public-app').classList.remove('hidden');
+            showPublicPage('beranda');
+            showToast('Anda telah keluar dari Panel Admin');
+        }
+
+        document.getElementById('toggle-sidebar-btn').addEventListener('click', () => {
+            document.getElementById('admin-sidebar').classList.toggle('hidden');
+        });
+
+        // ==================== NAVIGASI & FITUR PANEL ADMIN ====================
+        function showAdminPage(page) {
+            document.querySelectorAll('.adm-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`adm-page-${page}`).classList.remove('hidden');
+
+            document.querySelectorAll('.adm-nav').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'font-bold');
+                btn.classList.add('text-slate-600', 'font-semibold');
+            });
+
+            const navKey = (page === 'form-pendaftar' || page === 'detail') ? 'pendaftar' : page;
+            const activeNav = document.getElementById(`adm-nav-${navKey}`);
+            if (activeNav) {
+                activeNav.classList.add('bg-slate-900', 'text-white', 'font-bold');
+                activeNav.classList.remove('text-slate-600', 'font-semibold');
+            }
+
+            if (page === 'dashboard') renderAdminDashboard();
+            if (page === 'pendaftar') renderAdminPendaftar();
+            if (page === 'dokumen') initAdminDokumen();
+            if (page === 'informasi') renderAdminInformasi();
+            if (page === 'laporan') renderLaporan();
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Terverifikasi') return `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Terverifikasi</span>`;
+            if (status === 'Ditolak') return `<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold">Ditolak</span>`;
+            return `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Menunggu</span>`;
+        }
+
+        // 1. Dashboard Admin
+        function renderAdminDashboard() {
+            document.getElementById('stat-total').textContent = pendaftarList.length;
+            document.getElementById('stat-menunggu').textContent = pendaftarList.filter(p => p.status === 'Menunggu').length;
+            document.getElementById('stat-terverifikasi').textContent = pendaftarList.filter(p => p.status === 'Terverifikasi').length;
+            document.getElementById('stat-ditolak').textContent = pendaftarList.filter(p => p.status === 'Ditolak').length;
+
+            const tbody = document.getElementById('dash-table-body');
+            tbody.innerHTML = pendaftarList.slice(0, 5).map((p, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4">${idx + 1}</td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${p.noDaftar}</td>
+                    <td class="py-3 px-4">${p.nama}</td>
+                    <td class="py-3 px-4">${p.jk === 'Laki-laki' ? 'L' : 'P'}</td>
+                    <td class="py-3 px-4">${getStatusBadge(p.status)}</td>
+                </tr>
+            `).join('');
+        }
+
+        // 2. Data Pendaftar Admin
+        function renderAdminPendaftar() {
+            const q = document.getElementById('adm-search-input').value.trim().toLowerCase();
+            const filtered = pendaftarList.filter(p => 
+                p.nama.toLowerCase().includes(q) || p.noDaftar.toLowerCase().includes(q)
+            );
+
+            document.getElementById('pendaftar-count-info').textContent = `Menampilkan ${filtered.length} pendaftar`;
+            const tbody = document.getElementById('adm-pendaftar-body');
+            tbody.innerHTML = filtered.map((p, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-3 px-4">${idx + 1}</td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${p.noDaftar}</td>
+                    <td class="py-3 px-4">${p.nama}</td>
+                    <td class="py-3 px-4">${p.jk === 'Laki-laki' ? 'L' : 'P'}</td>
+                    <td class="py-3 px-4">${getStatusBadge(p.status)}</td>
+                    <td class="py-3 px-4 space-x-2 text-xs font-bold">
+                        <button onclick="openDetailPendaftar(${p.id})" class="text-primary hover:underline">Detail</button>
+                        <span class="text-slate-300">|</span>
+                        <button onclick="openFormPendaftar(${p.id})" class="text-amber-600 hover:underline">Edit</button>
+                        <span class="text-slate-300">|</span>
+                        <button onclick="hapusPendaftar(${p.id})" class="text-red-600 hover:underline">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Form Tambah / Edit Pendaftar
+        function openFormPendaftar(id = null) {
+            showAdminPage('form-pendaftar');
+            const form = document.getElementById('adm-form-siswa');
+            form.reset();
+
+            if (id) {
+                const p = pendaftarList.find(item => item.id === id);
+                document.getElementById('form-pendaftar-title').textContent = 'Edit Data Pendaftar';
+                document.getElementById('edit-id').value = p.id;
+                document.getElementById('adm-f-noreg').value = p.noDaftar;
+                document.getElementById('adm-f-status').value = p.status;
+                document.getElementById('adm-f-nama').value = p.nama;
+                document.getElementById('adm-f-jk').value = p.jk;
+                document.getElementById('adm-f-tempat').value = p.tempatLahir;
+                document.getElementById('adm-f-tanggal').value = p.tanggalLahir;
+                document.getElementById('adm-f-ortu').value = p.ortu;
+                document.getElementById('adm-f-hp').value = p.hp;
+                document.getElementById('adm-f-alamat').value = p.alamat;
+            } else {
+                const nextNum = String(pendaftarList.length + 1).padStart(3, '0');
+                document.getElementById('form-pendaftar-title').textContent = 'Form Data Pendaftar';
+                document.getElementById('edit-id').value = '';
+                document.getElementById('adm-f-noreg').value = `PPDB-2027-${nextNum}`;
+                document.getElementById('adm-f-status').value = 'Menunggu';
+            }
+        }
+
+        document.getElementById('adm-form-siswa').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            const payload = {
+                noDaftar: document.getElementById('adm-f-noreg').value,
+                status: document.getElementById('adm-f-status').value,
+                nama: document.getElementById('adm-f-nama').value.trim(),
+                jk: document.getElementById('adm-f-jk').value,
+                tempatLahir: document.getElementById('adm-f-tempat').value.trim(),
+                tanggalLahir: document.getElementById('adm-f-tanggal').value,
+                ortu: document.getElementById('adm-f-ortu').value.trim(),
+                hp: document.getElementById('adm-f-hp').value.trim(),
+                alamat: document.getElementById('adm-f-alamat').value.trim()
+            };
+
+            if (editId) {
+                const idx = pendaftarList.findIndex(item => item.id == editId);
+                pendaftarList[idx] = { ...pendaftarList[idx], ...payload };
+                showToast('Data pendaftar berhasil diperbarui');
+            } else {
+                pendaftarList.unshift({
+                    id: Date.now(),
+                    ...payload,
+                    tglDaftar: new Date().toISOString().split('T')[0],
+                    periode: '2027/2028',
+                    dokumen: [
+                        { nama: 'Akta kelahiran', file: '-', status: 'Belum diverifikasi' },
+                        { nama: 'Kartu keluarga', file: '-', status: 'Belum diverifikasi' }
+                    ]
+                });
+                showToast('Pendaftar baru berhasil ditambahkan');
+            }
+            showAdminPage('pendaftar');
+        });
+
+        function hapusPendaftar(id) {
+            pendaftarList = pendaftarList.filter(p => p.id !== id);
+            renderAdminPendaftar();
+            showToast('Data pendaftar telah dihapus');
+        }
+
+        // Detail Pendaftar & Verifikasi
+        function openDetailPendaftar(id) {
+            currentDetailId = id;
+            const p = pendaftarList.find(item => item.id === id);
+            showAdminPage('detail');
+
+            document.getElementById('det-noreg').textContent = p.noDaftar;
+            document.getElementById('det-nama').textContent = p.nama;
+            document.getElementById('det-jk').textContent = p.jk;
+            document.getElementById('det-ttl').textContent = `${p.tempatLahir}, ${p.tanggalLahir}`;
+            document.getElementById('det-alamat').textContent = p.alamat;
+            document.getElementById('det-ortu').textContent = p.ortu;
+            document.getElementById('det-hp').textContent = p.hp;
+            document.getElementById('det-ortu-alamat').textContent = p.alamat;
+            document.getElementById('det-status-text').textContent = p.status;
+            document.getElementById('det-status-badge').outerHTML = `<span id="det-status-badge">${getStatusBadge(p.status)}</span>`;
+
+            const dokBody = document.getElementById('det-dokumen-body');
+            dokBody.innerHTML = p.dokumen.map(d => `
+                <tr>
+                    <td class="py-3 px-4 font-semibold">${d.nama}</td>
+                    <td class="py-3 px-4 text-slate-600">${d.file}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold ${d.status === 'Valid' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'}">${d.status}</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function ubahStatusDetail(statusBaru) {
+            const p = pendaftarList.find(item => item.id === currentDetailId);
+            if (p) {
+                p.status = statusBaru;
+                openDetailPendaftar(currentDetailId);
+                showToast(`Status pendaftar diubah menjadi ${statusBaru}`);
+            }
+        }
+
+        // 3. Dokumen / Persyaratan Admin
+        function initAdminDokumen() {
+            const select = document.getElementById('dok-pilih-pendaftar');
+            select.innerHTML = pendaftarList.map(p => `<option value="${p.id}">${p.noDaftar} - ${p.nama}</option>`).join('');
+            renderTabelDokumen();
+        }
+
+        function updateNamaFileDokumen() {
+            const input = document.getElementById('dok-file-input');
+            if (input.files.length > 0) {
+                document.getElementById('dok-file-nama').value = input.files[0].name;
+            }
+        }
+
+        function renderTabelDokumen() {
+            const id = document.getElementById('dok-pilih-pendaftar').value;
+            const p = pendaftarList.find(item => item.id == id);
+            const tbody = document.getElementById('adm-dokumen-body');
+            if (!p) return;
+
+            tbody.innerHTML = p.dokumen.map((d, idx) => `
+                <tr>
+                    <td class="py-3 px-4 font-semibold">${d.nama}</td>
+                    <td class="py-3 px-4 text-xs text-slate-600">${d.file}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2 py-0.5 rounded text-xs font-bold ${d.status === 'Valid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${d.status}</span>
+                    </td>
+                    <td class="py-3 px-4">
+                        <button onclick="toggleValidDokumen(${p.id}, ${idx})" class="text-xs font-bold text-primary hover:underline">
+                            ${d.status === 'Valid' ? 'Batalkan' : 'Validasi'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function toggleValidDokumen(pendaftarId, dokIdx) {
+            const p = pendaftarList.find(item => item.id === pendaftarId);
+            const dok = p.dokumen[dokIdx];
+            dok.status = dok.status === 'Valid' ? 'Belum diverifikasi' : 'Valid';
+            renderTabelDokumen();
+            showToast('Status dokumen diperbarui');
+        }
+
+        document.getElementById('form-dokumen-admin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('dok-pilih-pendaftar').value;
+            const p = pendaftarList.find(item => item.id == id);
+            const namaDok = document.getElementById('dok-nama').value.trim();
+            const fileDok = document.getElementById('dok-file-nama').value.trim() || 'dokumen_lampiran.pdf';
+            const statusDok = document.getElementById('dok-status').value;
+
+            const existingIdx = p.dokumen.findIndex(d => d.nama.toLowerCase() === namaDok.toLowerCase());
+            if (existingIdx >= 0) {
+                p.dokumen[existingIdx] = { nama: namaDok, file: fileDok, status: statusDok };
+            } else {
+                p.dokumen.push({ nama: namaDok, file: fileDok, status: statusDok });
+            }
+
+            this.reset();
+            document.getElementById('dok-file-nama').value = '';
+            renderTabelDokumen();
+            showToast('Dokumen persyaratan berhasil disimpan');
+        });
+
+        // 4. Informasi PPDB Admin
+        function renderAdminInformasi() {
+            const container = document.getElementById('adm-info-list');
+            container.innerHTML = informasiList.map(info => `
+                <div class="py-3 flex items-start justify-between gap-4">
+                    <div>
+                        <p class="font-bold text-sm text-slate-900">${info.judul} <span class="text-xs font-normal text-slate-500">(${info.tanggal})</span></p>
+                        <p class="text-xs text-slate-600 mt-1">${info.isi}</p>
+                    </div>
+                    <button onclick="hapusInformasi(${info.id})" class="text-xs font-bold text-red-600 hover:underline shrink-0">Hapus</button>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('form-info-admin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            informasiList.unshift({
+                id: Date.now(),
+                judul: document.getElementById('info-judul').value.trim(),
+                tanggal: document.getElementById('info-tanggal').value,
+                isi: document.getElementById('info-isi').value.trim()
+            });
+            this.reset();
+            renderAdminInformasi();
+            showToast('Informasi PPDB berhasil ditambahkan');
+        });
+
+        function hapusInformasi(id) {
+            informasiList = informasiList.filter(i => i.id !== id);
+            renderAdminInformasi();
+            showToast('Informasi dihapus');
+        }
+
+        // 5. Laporan Data Pendaftar
+        function renderLaporan() {
+            const periode = document.getElementById('lap-periode').value;
+            const status = document.getElementById('lap-status').value;
+
+            const filtered = pendaftarList.filter(p => {
+                const matchPeriode = periode === 'Semua' || p.periode === periode;
+                const matchStatus = status === 'Semua' || p.status === status;
+                return matchPeriode && matchStatus;
+            });
+
+            const tbody = document.getElementById('lap-table-body');
+            tbody.innerHTML = filtered.map((p, idx) => `
+                <tr>
+                    <td class="py-3 px-4">${idx + 1}</td>
+                    <td class="py-3 px-4 font-bold">${p.noDaftar}</td>
+                    <td class="py-3 px-4">${p.nama}</td>
+                    <td class="py-3 px-4">${p.jk === 'Laki-laki' ? 'L' : 'P'}</td>
+                    <td class="py-3 px-4">${getStatusBadge(p.status)}</td>
+                    <td class="py-3 px-4">${p.tglDaftar}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Inisialisasi awal saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPublicInfo();
+        });
+    </script>
+</body>
+</html>
